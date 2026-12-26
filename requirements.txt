@@ -1,0 +1,14 @@
+# CPython 3.12 and 3.13 on 64-bit Windows (x86-64).
+PyQt5==5.15.11 \
+    --hash=sha256:bdde598a3bb95022131a5c9ea62e0a96bd6fb28932cc1619fd7ba211531b7517
+PyQt5-Qt5==5.15.2 \
+    --hash=sha256:750b78e4dba6bdf1607febedc08738e318ea09e9b10aea9ff0d73073f11f6962
+PyQt5-sip==12.18.0 \
+    --hash=sha256:9b689e02e400abd1ce0a30cd6eae8eceabcf1bbba0395cb5c86e64ba74351d68 \
+    --hash=sha256:aac4adc37df2f2ac1dc259409be1900f07332d140a12c9db7c84112cef64ff59
+pywin32==311 \
+    --hash=sha256:b8c095edad5c211ff31c05223658e71bf7116daa0ecf3ad85f3201ea3190d067 \
+    --hash=sha256:718a38f7e5b058e76aee1c56ddd06908116d35147e133427e59a3983f703a20d
+pywinpty==3.0.5 \
+    --hash=sha256:d62946adf14b15b54c0b8d785f93fe18b04da23f4ad59e2e8c4612646e9abd23 \
+    --hash=sha256:48db1b0ad9d0a1b81dcaaa7163a99a7808deaceb0c1b2344716dc1fc090c3c4c
