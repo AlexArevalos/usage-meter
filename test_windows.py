@@ -6,7 +6,9 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from PyQt5.QtCore import QSettings
+from PyQt5.QtCore import QPoint, QSettings, Qt
+from PyQt5.QtGui import QKeySequence
+from PyQt5.QtWidgets import QAction, QMenu, QShortcut, QSystemTrayIcon
 from win32com.client import Dispatch
 from win32com.shell import shellcon
 
@@ -75,6 +77,44 @@ class WindowsTests(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
+
+    def meter_with_tray(self) -> Meter:
+        settings = QSettings(str(self.root / "settings.ini"), QSettings.IniFormat)
+        meter = Meter(Book(self.root / "readings.json"), settings, live=False)
+        self.addCleanup(meter.close)
+        meter.tray = QSystemTrayIcon(meter)
+        meter.setAttribute(Qt.WA_DontShowOnScreen)
+        meter.show()
+        return meter
+
+    def test_minimize_button_and_escape_keep_the_taskbar_window(self) -> None:
+        meter = self.meter_with_tray()
+        escape = next(s for s in meter.findChildren(QShortcut) if s.key() == QKeySequence(Qt.Key_Escape))
+        for minimize in (meter.top.minimize_button.click, escape.activated.emit):
+            minimize()
+            self.app.processEvents()
+            self.assertTrue(meter.isMinimized())
+            self.assertFalse(meter.isHidden())
+            meter.rebuild()
+            self.assertTrue(meter.isMinimized())
+            meter.tray_click(QSystemTrayIcon.Trigger)
+            self.assertTrue(meter.isVisible())
+            self.assertFalse(meter.isMinimized())
+
+    def test_hide_in_tray_is_a_separate_action(self) -> None:
+        meter = self.meter_with_tray()
+
+        def choose_hide(menu: QMenu, pos: QPoint) -> QAction:
+            action = next(a for a in menu.actions() if a.text() == "Hide in system tray")
+            action.trigger()
+            return action
+
+        with patch.object(QMenu, "exec_", choose_hide), \
+                patch("meter.startup_shortcut", return_value=self.root / "startup.lnk"):
+            meter.options()
+        self.assertTrue(meter.isHidden())
+        meter.tray_click(QSystemTrayIcon.Trigger)
+        self.assertTrue(meter.isVisible())
 
     def test_claude_refresh_defaults_to_passive(self) -> None:
         settings = QSettings(str(self.root / "settings.ini"), QSettings.IniFormat)

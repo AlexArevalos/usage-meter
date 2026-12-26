@@ -41,7 +41,9 @@ To add another account, switch in the official client, get a reading, then click
 - **100% used** shows a cooldown and the local reset time when the client supplies one. A dash means the time is unknown or the reading expired.
 - Click a name to rename or hide it. Use **⋯ → Show hidden accounts** to restore it.
 - Drag the header to move the widget. The pin keeps it on top. **Start with Windows** is optional.
-- Press **Ctrl+R** to refresh, **Esc** to minimize, or **Ctrl+Q** to quit. Click the tray icon or reopen the shortcut to bring the widget back.
+- Click **–** or press **Esc** to minimize to the Windows taskbar. Click the taskbar button to restore the widget.
+- Choose **⋯ → Hide in system tray** to remove the widget from the taskbar. Click the tray icon or reopen the shortcut to bring it back.
+- Press **Ctrl+R** to refresh or **Ctrl+Q** to quit.
 
 ## How it works
 

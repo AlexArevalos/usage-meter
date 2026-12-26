@@ -213,14 +213,14 @@ class Top(QWidget):
         self.pin = Button("pin", "Keep the widget on top")
         self.pin.setCheckable(True)
         self.more = Button("more", "Options and accounts")
-        self.hide_button = Button("hide", "Hide in the system tray")
+        self.minimize_button = Button("minimize", "Minimize to taskbar (Esc)")
         row = QHBoxLayout(self)
         row.setContentsMargins(12, 0, 11, 0)
         row.setSpacing(1)
         row.addStretch()
         row.addWidget(self.mode)
         row.addSpacing(6)
-        for item in [self.refresh, self.pin, self.more, self.hide_button]:
+        for item in [self.refresh, self.pin, self.more, self.minimize_button]:
             row.addWidget(item)
 
     def paintEvent(self, event) -> None:

@@ -91,7 +91,7 @@ class Meter(QWidget):
         self.top.pin.setChecked(self.flag("pinned"))
         self.setWindowFlag(Qt.WindowStaysOnTopHint, self.top.pin.isChecked())
         self.top.pin.toggled.connect(self.pin)
-        self.top.hide_button.clicked.connect(self.minimize)
+        self.top.minimize_button.clicked.connect(self.showMinimized)
         self.top.more.clicked.connect(self.options)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(1, 1, 1, 10)
@@ -107,7 +107,7 @@ class Meter(QWidget):
         self.spinner.timeout.connect(self.spin)
         self.clock = QTimer(self, interval=10000)
         self.clock.timeout.connect(self.tick)
-        for key, method in (("Ctrl+R", self.refresh), ("Esc", self.minimize),
+        for key, method in (("Ctrl+R", self.refresh), ("Esc", self.showMinimized),
                             ("Ctrl+Q", self.quit), ("Ctrl+L", self.top.mode.toggle)):
             QShortcut(QKeySequence(key), self, activated=method)
         if live and QSystemTrayIcon.isSystemTrayAvailable():
@@ -298,6 +298,8 @@ class Meter(QWidget):
                     action = sub.addAction(f"{a.provider}    {self.book.title(a)}".replace("&", "&&"))
                     restore[action] = key
         menu.addSeparator()
+        if self.tray:
+            menu.addAction("Hide in system tray", self.hide)
         exit_action = menu.addAction("Quit Usage Meter")
         choice = menu.exec_(self.top.more.mapToGlobal(QPoint(-165, 34)))
         menu.deleteLater()
@@ -450,12 +452,6 @@ class Meter(QWidget):
         self.place(self.pos())
         self.raise_()
         self.activateWindow()
-
-    def minimize(self) -> None:
-        if self.tray:
-            self.hide()
-        else:
-            self.showMinimized()
 
     def quit(self) -> None:
         self.prefs.setValue("position", self.pos())

@@ -72,7 +72,7 @@ def poll_codex() -> Account:
 
     try:
         request("initialize", 0, {"clientInfo": {"name": "usage_widget",
-                                               "title": "Usage Meter", "version": "0.1.0"}})
+                                               "title": "Usage Meter", "version": "0.1.1"}})
         request("initialized", None, {})
         identity = request("account/read", 1, {"refreshToken": False}).get("account") or {}
         if identity.get("type") != "chatgpt":
